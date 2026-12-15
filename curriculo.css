@@ -27,6 +27,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--sans);
   font-size: 1.05rem;
@@ -485,7 +486,76 @@ h2 {
 }
 
 .github:hover {
-  background: #26211c;
+  background: #16304a;
+}
+
+/* Circuitos e processadores no fundo. Não pegam clique. */
+.motifs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.motif {
+  position: absolute;
+  color: var(--blue);
+  opacity: 0.16;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: square;
+}
+
+.motif circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.chip-a {
+  top: 7%;
+  right: 3%;
+  width: min(230px, 26vw);
+  animation: floaty 10s ease-in-out infinite;
+}
+
+.chip-b {
+  top: 58%;
+  left: 2%;
+  width: min(150px, 18vw);
+  opacity: 0.13;
+  animation: floaty 12s ease-in-out infinite reverse;
+}
+
+.trace-a {
+  top: 30%;
+  left: 0;
+  width: min(190px, 20vw);
+}
+
+.trace-b {
+  top: 74%;
+  right: 0;
+  width: min(230px, 24vw);
+  opacity: 0.13;
+}
+
+.trace path {
+  stroke-dasharray: 7 9;
+  animation: flow 20s linear infinite;
+}
+
+@keyframes floaty {
+  50% {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -240;
+  }
 }
 
 .github:hover .arrow {
@@ -500,7 +570,7 @@ footer {
 
 @media (max-width: 720px) {
   html {
-    scroll-padding-top: 7.5rem;
+    scroll-padding-top: 4.6rem;
   }
 
   .shell {
@@ -508,18 +578,33 @@ footer {
   }
 
   .bar {
-    flex-wrap: wrap;
-    align-items: flex-start;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mark {
+    font-size: 1.15rem;
+    flex-shrink: 0;
   }
 
   section {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: 4.6rem;
   }
 
   .top nav {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 0.7rem 1rem;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 0.55rem;
+  }
+
+  .top nav a {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .motif {
+    opacity: 0.1;
   }
 
   .hero {
@@ -568,6 +653,7 @@ footer {
 @media print {
   body::before,
   .glow,
+  .motifs,
   .top {
     display: none;
   }
